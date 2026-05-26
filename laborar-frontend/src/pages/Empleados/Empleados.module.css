@@ -1,0 +1,22 @@
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.badge[data-status="activo"] {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge[data-status="inactivo"] {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.badge[data-status="licencia"] {
+  background-color: #fef3c7;
+  color: #92400e;
+}

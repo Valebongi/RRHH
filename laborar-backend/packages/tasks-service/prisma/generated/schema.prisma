@@ -1,0 +1,136 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated"
+}
+
+model OKRObjetivo {
+  id             Int      @id @default(autoincrement())
+  titulo         String
+  descripcion    String?
+  periodo        String
+  area           String
+  responsable_id Int
+  estado         String   @default("activo")
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  keyresults OKRKeyResult[]
+
+  @@index([area])
+  @@index([periodo])
+}
+
+model OKRKeyResult {
+  id           Int      @id @default(autoincrement())
+  objetivo_id  Int
+  descripcion  String
+  valor_base   Float    @default(0)
+  valor_target Float
+  valor_actual Float    @default(0)
+  tipo         String   @default("numero")
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  objetivo OKRObjetivo  @relation(fields: [objetivo_id], references: [id], onDelete: Cascade)
+  checkins OKRCheckin[]
+
+  @@index([objetivo_id])
+}
+
+model OKRCheckin {
+  id           Int      @id @default(autoincrement())
+  keyresult_id Int
+  valor        Float
+  comentario   String?
+  usuario_id   Int
+  created_at   DateTime @default(now())
+
+  keyresult OKRKeyResult @relation(fields: [keyresult_id], references: [id], onDelete: Cascade)
+
+  @@index([keyresult_id])
+}
+
+model Curso {
+  id                Int       @id @default(autoincrement())
+  nombre            String
+  area              String
+  descripcion       String?
+  estado            String    @default("activo")
+  fecha_lanzamiento DateTime?
+  brochure_url      String?
+  created_at        DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
+
+  @@index([estado])
+  @@index([area])
+}
+
+// ============ FLUJOS (Workflows) ============
+
+model Flujo {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  descripcion String?
+  tipo        String   @default("personalizado") // onboarding | permiso | evaluacion | recurso | personalizado
+  activo      Boolean  @default(true)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  pasos      FlujoPaso[]
+  instancias FlujoInstancia[]
+
+  @@index([tipo])
+  @@index([activo])
+}
+
+model FlujoPaso {
+  id              Int     @id @default(autoincrement())
+  flujo_id        Int
+  orden           Int
+  nombre          String
+  descripcion     String?
+  responsable_rol String  @default("rrhh") // empleado | supervisor | rrhh | admin
+
+  flujo Flujo @relation(fields: [flujo_id], references: [id], onDelete: Cascade)
+
+  @@index([flujo_id])
+}
+
+model FlujoInstancia {
+  id          Int      @id @default(autoincrement())
+  flujo_id    Int
+  nombre      String
+  empleado_id Int?
+  estado      String   @default("activo") // activo | completado | cancelado
+  creado_por  Int
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  flujo Flujo                @relation(fields: [flujo_id], references: [id])
+  pasos FlujoInstanciaPaso[]
+
+  @@index([flujo_id])
+  @@index([empleado_id])
+  @@index([estado])
+}
+
+model FlujoInstanciaPaso {
+  id             Int       @id @default(autoincrement())
+  instancia_id   Int
+  orden          Int
+  nombre         String
+  descripcion    String?
+  estado         String    @default("pendiente") // pendiente | completado | omitido
+  completado_por Int?
+  completado_at  DateTime?
+  notas          String?
+
+  instancia FlujoInstancia @relation(fields: [instancia_id], references: [id], onDelete: Cascade)
+
+  @@index([instancia_id])
+}

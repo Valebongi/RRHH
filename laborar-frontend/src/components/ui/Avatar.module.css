@@ -1,0 +1,34 @@
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: white;
+}
+
+.initials {
+  background: var(--accent);
+}
+
+/* Sizes */
+.sm {
+  width: 24px;
+  height: 24px;
+  font-size: 0.65rem;
+}
+
+.md {
+  width: 32px;
+  height: 32px;
+  font-size: 0.75rem;
+}
+
+.lg {
+  width: 40px;
+  height: 40px;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,66 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated"
+}
+
+model Horario {
+  id          Int      @id @default(autoincrement())
+  area        String
+  day_of_week Int // 0-6 (lunes-domingo)
+  start_time  String // "09:00"
+  end_time    String // "17:00"
+  break_time  Int? // minutos
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  @@unique([area, day_of_week])
+  @@index([area])
+}
+
+model HorarioEmpleado {
+  id             Int       @id @default(autoincrement())
+  empleado_id    Int
+  horario_id     Int
+  effective_from DateTime
+  effective_to   DateTime?
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @updatedAt
+
+  @@index([empleado_id])
+}
+
+model Asistencia {
+  id          Int       @id @default(autoincrement())
+  empleado_id Int
+  date        DateTime
+  entry_time  DateTime?
+  exit_time   DateTime?
+  status      String    @default("presente") // presente, ausente, justificado, retardo
+  notes       String?
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+
+  @@unique([empleado_id, date])
+  @@index([empleado_id])
+  @@index([date])
+}
+
+model Permiso {
+  id          Int      @id @default(autoincrement())
+  empleado_id Int
+  type        String // vacaciones, enfermedad, otros
+  start_date  DateTime
+  end_date    DateTime
+  reason      String?
+  status      String   @default("pendiente") // pendiente, aprobado, rechazado
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  @@index([empleado_id])
+  @@index([status])
+}

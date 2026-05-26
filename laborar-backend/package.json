@@ -1,0 +1,28 @@
+{
+  "name": "laborar-backend",
+  "version": "1.0.0",
+  "description": "LaborAr Backend - Microservicios",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"cd packages/api-gateway && npm run dev\" \"cd packages/auth-service && npm run dev\" \"cd packages/users-service && npm run dev\" \"cd packages/attendance-service && npm run dev\" \"cd packages/tasks-service && npm run dev\" \"cd packages/notifications-service && npm run dev\" \"cd packages/ai-service && npm run dev\" \"cd packages/analytics-service && npm run dev\"",
+    "build": "npm run build --workspaces",
+    "install-all": "npm install"
+  },
+  "workspaces": [
+    "packages/shared",
+    "packages/auth-service",
+    "packages/users-service",
+    "packages/attendance-service",
+    "packages/tasks-service",
+    "packages/notifications-service",
+    "packages/ai-service",
+    "packages/analytics-service",
+    "packages/api-gateway"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "helmet": "^8.2.0"
+  }
+}

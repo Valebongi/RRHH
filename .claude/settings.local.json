@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process -FilePath \"cmd.exe\" -ArgumentList \"/c\", \"cd /d c:\\\\Codigo\\\\IMB\\\\RRHH\\\\laborar-frontend && npm run dev > C:\\\\Temp\\\\laborar-frontend.log 2>&1\" -WindowStyle Hidden)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000/api/analytics/resumen\" -Method GET -UseBasicParsing -ErrorAction SilentlyContinue)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3004/api/cursos\" -Method GET -UseBasicParsing -ErrorAction SilentlyContinue)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3004/api/okr/objetivos\" -Method GET -UseBasicParsing -ErrorAction SilentlyContinue)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/\" -Method GET -UseBasicParsing -ErrorAction Stop } catch { $r = $_.Exception.Response }; if \\($r.Headers\\) { $r.Headers | Format-Table -AutoSize } else { Write-Host \"No headers\" })",
+      "PowerShell($body = '{\"email\":\"admin@laborar.com\",\"password\":\"admin123\"}'; try { $r = Invoke-RestMethod -Uri \"http://localhost:3001/login\" -Method POST -Body $body -ContentType \"application/json\"; $r | ConvertTo-Json -Depth 3 } catch { Write-Host \"Error: $\\($_.Exception.Message\\)\" })",
+      "PowerShell($body = '{\"email\":\"admin@laborar.com\",\"password\":\"admin123\"}'; try { $r = Invoke-RestMethod -Uri \"http://localhost:3001/auth/login\" -Method POST -Body $body -ContentType \"application/json\"; $r | ConvertTo-Json -Depth 3 } catch { Write-Host \"Error: $\\($_.Exception.Message\\)\" })",
+      "PowerShell($body = '{\"name\":\"Admin User\",\"email\":\"admin@laborar.com\",\"password\":\"admin123\",\"role\":\"admin\"}'; try { $r = Invoke-RestMethod -Uri \"http://localhost:3001/auth/register\" -Method POST -Body $body -ContentType \"application/json\"; $r | ConvertTo-Json -Depth 3 } catch { Write-Host \"Error: $\\($_.Exception.Message\\)\"; $_.Exception.Response | Get-Member })",
+      "PowerShell($body = '{\"name\":\"Admin\",\"email\":\"admin@laborar.com\",\"password\":\"admin123\",\"role\":\"admin\"}'; try { $r = Invoke-WebRequest -Uri \"http://localhost:3001/auth/register\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing; Write-Host \"Status: $\\($r.StatusCode\\)\"; Write-Host $r.Content } catch { Write-Host \"Status: $\\($_.Exception.Response.StatusCode.Value__\\)\"; $stream = $_.Exception.Response.GetResponseStream\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); Write-Host $reader.ReadToEnd\\(\\) })",
+      "PowerShell(Start-Process -FilePath \"cmd.exe\" -ArgumentList \"/c\", \"cd /d c:\\\\Codigo\\\\IMB\\\\RRHH\\\\laborar-backend && npm run dev > C:\\\\Temp\\\\laborar-backend.log 2>&1\" -WindowStyle Hidden)",
+      "PowerShell($body = '{\"name\":\"Admin LaborAR\",\"email\":\"admin@laborar.com\",\"password\":\"admin123\",\"role\":\"admin\"}'; try { $r = Invoke-RestMethod -Uri \"http://localhost:3001/auth/register\" -Method POST -Body $body -ContentType \"application/json\"; $r | ConvertTo-Json -Depth 3 } catch { $stream = $_.Exception.Response.GetResponseStream\\(\\); $reader = New-Object System.IO.StreamReader\\($stream\\); Write-Host $reader.ReadToEnd\\(\\) })",
+      "PowerShell($body = '{\"name\":\"Admin LaborAR\",\"email\":\"admin@laborar.com\",\"password\":\"admin123\",\"role\":\"admin\"}'; $r = Invoke-WebRequest -Uri \"http://localhost:3001/auth/register\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing -ErrorAction SilentlyContinue; Write-Host \"Status: $\\($r.StatusCode\\)\"; Write-Host $r.Content)",
+      "PowerShell($body = '{\"email\":\"admin@laborar.com\",\"password\":\"admin123\"}'; $r = Invoke-WebRequest -Uri \"http://localhost:3001/auth/login\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing -ErrorAction SilentlyContinue; Write-Host \"Status: $\\($r.StatusCode\\)\"; $r.Content | ConvertFrom-Json | Select-Object success, @{n='token';e={$_.data.accessToken.Substring\\(0,30\\)+'...'}} | Format-List)",
+      "PowerShell(Start-Sleep -Seconds 4; $body = '{\"email\":\"admin@laborar.com\",\"password\":\"admin123\"}'; $r = Invoke-WebRequest -Uri \"http://localhost:3001/auth/login\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing -ErrorAction SilentlyContinue; Write-Host \"Status: $\\($r.StatusCode\\)\"; Write-Host $r.Content)",
+      "PowerShell(Start-Sleep -Seconds 18; $body = '{\"email\":\"admin@laborar.com\",\"password\":\"admin123\"}'; $r = Invoke-WebRequest -Uri \"http://localhost:3001/auth/login\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing -ErrorAction SilentlyContinue; Write-Host \"Status: $\\($r.StatusCode\\)\"; Write-Host \\($r.Content | Select-Object -First 300\\))",
+      "PowerShell($loginBody = '{\"email\":\"admin@laborar.com\",\"password\":\"admin123\"}'; $loginResp = Invoke-RestMethod -Uri \"http://localhost:3001/auth/login\" -Method POST -Body $loginBody -ContentType \"application/json\"; $TOKEN = $loginResp.data.access_token; Write-Host \"Token obtained, role: $\\($loginResp.data.user.role\\)\"; $headers = @{ Authorization = \"Bearer $TOKEN\" }; $r = Invoke-RestMethod -Uri \"http://localhost:3002/api/empleados\" -Method GET -Headers $headers; Write-Host \"Empleados: $\\($r.data.Count\\) records\"; $r2 = Invoke-RestMethod -Uri \"http://localhost:3007/api/analytics/resumen\" -Method GET -Headers $headers; Write-Host \"Analytics: total_empleados=$\\($r2.data.total_empleados\\), presentes=$\\($r2.data.presentes_hoy\\)\")",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:5173\" -Method GET -UseBasicParsing -ErrorAction SilentlyContinue; Write-Host \"Frontend status: $\\($r.StatusCode\\)\")",
+      "PowerShell($loginBody = '{\"email\":\"admin@laborar.com\",\"password\":\"admin123\"}'; $loginResp = Invoke-RestMethod -Uri \"http://localhost:3001/auth/login\" -Method POST -Body $loginBody -ContentType \"application/json\"; $TOKEN = $loginResp.data.access_token; $headers = @{ Authorization = \"Bearer $TOKEN\"; \"Content-Type\" = \"application/json\" }; $empBody = '{\"name\":\"Maria Garcia\",\"email\":\"mgarcia@laborar.com\",\"phone\":\"11-1234-5678\",\"role\":\"empleado\",\"area\":\"Ventas\",\"department\":\"Ventas\",\"position\":\"Asesora\",\"status\":\"activo\"}'; $empResp = Invoke-RestMethod -Uri \"http://localhost:3002/api/empleados\" -Method POST -Body $empBody -Headers $headers; Write-Host \"Empleado created: id=$\\($empResp.data.id\\), user_id=$\\($empResp.data.user_id\\), name=$\\($empResp.data.name\\)\")",
+      "PowerShell($loginBody = '{\"email\":\"admin@laborar.com\",\"password\":\"admin123\"}'; $loginResp = Invoke-RestMethod -Uri \"http://localhost:3001/auth/login\" -Method POST -Body $loginBody -ContentType \"application/json\"; $TOKEN = $loginResp.data.access_token; $headers = @{ Authorization = \"Bearer $TOKEN\" }; $r = Invoke-RestMethod -Uri \"http://localhost:3007/api/analytics/resumen\" -Method GET -Headers $headers; Write-Host \"Analytics: total_empleados=$\\($r.data.total_empleados\\), presentes=$\\($r.data.presentes_hoy\\), ausencias=$\\($r.data.ausencias_hoy\\), permisos_pendientes=$\\($r.data.permisos_pendientes\\)\")",
+      "Bash(echo \"Backend iniciando en background \\(PID: $!\\)\")",
+      "Bash(echo \"Frontend iniciando en background \\(PID: $!\\)\")",
+      "Bash(npx tsx *)",
+      "Bash(echo \"Gateway PID: $!\")",
+      "Bash(echo \"Gateway iniciado PID $!\")",
+      "PowerShell(Receive-Job -Id 3 -Keep 2>&1)",
+      "PowerShell(Stop-Process -Id 10484 -Force)",
+      "PowerShell(Start-Process -FilePath \"cmd.exe\" -ArgumentList \"/c cd /d `\"c:\\\\Codigo\\\\IMB\\\\RRHH\\\\laborar-backend\\\\packages\\\\api-gateway`\" && npx tsx watch src/index.ts\" -WindowStyle Normal)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Codigo\\\\IMB\\\\RRHH\" -Recurse -Directory)",
+      "Bash(Select-Object -First 20)",
+      "Bash(Get-ChildItem \"c:\\\\Codigo\\\\IMB\\\\RRHH\\\\laborar-backend\\\\packages\" -Directory)",
+      "PowerShell(Stop-Process -Id 25944 -Force)",
+      "PowerShell(Stop-Process -Id 26068 -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Id 29544 -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Start-Process \"cmd.exe\" -ArgumentList \"/c cd /d `\"c:\\\\Codigo\\\\IMB\\\\RRHH\\\\laborar-backend\\\\packages\\\\tasks-service`\" && npx tsx watch src/index.ts\" -WindowStyle Normal)",
+      "PowerShell(Start-Process \"cmd.exe\" -ArgumentList \"/c cd /d `\"c:\\\\Codigo\\\\IMB\\\\RRHH\\\\laborar-backend\\\\packages\\\\api-gateway`\" && npx tsx watch src/index.ts\" -WindowStyle Normal)",
+      "PowerShell(Start-Sleep -Seconds 5; $t = netstat -ano | findstr \"LISTENING\" | findstr \":3004\"; $g = netstat -ano | findstr \"LISTENING\" | findstr \":3000\"; Write-Host \"Tasks \\(3004\\): $t\"; Write-Host \"Gateway \\(3000\\): $g\")"
+    ],
+    "additionalDirectories": [
+      "C:\\Temp"
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated"
+}
+
+model Empleado {
+  id           Int       @id @default(autoincrement())
+  user_id      Int       @unique
+  name         String
+  email        String    @unique
+  phone        String?
+  role         String    // empleado, supervisor, rrhh, admin
+  area         String?
+  department   String?
+  position     String?
+  hire_date    DateTime?
+  salary       Decimal?
+  status       String    @default("activo") // activo, inactivo, suspendido
+  avatar       String?
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
+
+  @@index([area])
+  @@index([department])
+  @@index([status])
+}
+
+model Organigrama {
+  id           Int       @id @default(autoincrement())
+  name         String    @unique
+  description  String?
+  manager_id   Int?
+  employees    Int       @default(0)
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
+}
+
+model Area {
+  id           Int       @id @default(autoincrement())
+  name         String    @unique
+  description  String?
+  manager      String?
+  employee_count Int    @default(0)
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
+}
+
