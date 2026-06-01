@@ -36,7 +36,9 @@
       "PowerShell(Stop-Process -Id 29544 -Force -ErrorAction SilentlyContinue)",
       "PowerShell(Start-Process \"cmd.exe\" -ArgumentList \"/c cd /d `\"c:\\\\Codigo\\\\IMB\\\\RRHH\\\\laborar-backend\\\\packages\\\\tasks-service`\" && npx tsx watch src/index.ts\" -WindowStyle Normal)",
       "PowerShell(Start-Process \"cmd.exe\" -ArgumentList \"/c cd /d `\"c:\\\\Codigo\\\\IMB\\\\RRHH\\\\laborar-backend\\\\packages\\\\api-gateway`\" && npx tsx watch src/index.ts\" -WindowStyle Normal)",
-      "PowerShell(Start-Sleep -Seconds 5; $t = netstat -ano | findstr \"LISTENING\" | findstr \":3004\"; $g = netstat -ano | findstr \"LISTENING\" | findstr \":3000\"; Write-Host \"Tasks \\(3004\\): $t\"; Write-Host \"Gateway \\(3000\\): $g\")"
+      "PowerShell(Start-Sleep -Seconds 5; $t = netstat -ano | findstr \"LISTENING\" | findstr \":3004\"; $g = netstat -ano | findstr \"LISTENING\" | findstr \":3000\"; Write-Host \"Tasks \\(3004\\): $t\"; Write-Host \"Gateway \\(3000\\): $g\")",
+      "Bash(git rm *)",
+      "Bash(git commit -m ' *)"
     ],
     "additionalDirectories": [
       "C:\\Temp"

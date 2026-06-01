@@ -44,3 +44,6 @@ venv/
 # Temp
 tmp/
 temp/
+
+# DataProcessor tiene su propio repo git
+DataProcessor/

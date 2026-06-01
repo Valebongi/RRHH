@@ -1,5 +1,5 @@
-datasource db {
-  provider = "sqlite"
+﻿datasource db {
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -13,7 +13,7 @@ model Reporte {
   nombre       String
   tipo         String
   parametros   String   // JSON: { desde, hasta, area, periodo, ... }
-  datos        String   // JSON snapshot del resultado al momento de generación
+  datos        String   // JSON snapshot del resultado al momento de generaciÃ³n
   generado_por Int
   created_at   DateTime @default(now())
 
